@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aşkımın Testi ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Lacivert ve Bordo geçişli arka plan */
+        body {
+            background: linear-gradient(135deg, #000033 0%, #000080 40%, #800020 100%);
+            background-attachment: fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .option-btn {
+            transition: all 0.2s ease-in-out;
+        }
+        .option-btn:active {
+            transform: scale(0.97);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-md glass-card rounded-3xl p-6 relative overflow-hidden">
+
+        <!-- 1. EKRAN: KURALLAR -->
+        <div id="rules-screen" class="space-y-5 text-center">
+            <h1 class="text-3xl font-bold text-red-300 mb-2">AŞKIMMM<br>HOŞ GELDİN! ❤️</h1>
+            
+            <div class="text-left space-y-4 text-sm md:text-base leading-relaxed text-gray-100">
+                <p>Şu an benim için hazırlanan en özel teste giriş yapmak üzeresin. Kurallar çok basit:</p>
+                
+                <ul class="list-disc pl-5 space-y-2 text-blue-200">
+                    <li>Tam <strong>15 soru</strong> var.</li>
+                    <li>Her doğru cevap <strong>1 puan</strong>.</li>
+                </ul>
+
+                <h2 class="text-xl font-bold text-red-300 mt-6 border-b border-red-300/30 pb-2">🎁 ÖDÜLLER</h2>
+                <ul class="space-y-2">
+                    <li><span class="text-red-400 font-bold">0 - 5 Puan:</span> Öpücük videosu 💋</li>
+                    <li><span class="text-red-400 font-bold">6 - 10 Puan:</span> Sana özel ses kaydı 🎙️</li>
+                    <li><span class="text-red-400 font-bold">11 - 15 Puan:</span> Benden ne istersen o! 👑</li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="w-full mt-6 bg-red-700 hover:bg-red-600 text-white font-bold py-4 rounded-xl shadow-lg transition text-lg">
+                Hadi Başlayalım 💕
+            </button>
+        </div>
+
+        <!-- 2. EKRAN: SORULAR -->
+        <div id="quiz-screen" class="hidden flex-col h-full">
+            <div class="w-full bg-gray-700 rounded-full h-2.5 mb-6 mt-2">
+                <div id="progress-bar" class="bg-red-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            
+            <div class="flex justify-between text-sm text-blue-200 font-semibold mb-2">
+                <span id="question-counter">Soru 1 / 15</span>
+            </div>
+
+            <h2 id="question-text" class="text-xl md:text-2xl font-semibold mb-8 min-h-[5rem]">
+                Soru yükleniyor...
+            </h2>
+
+            <div id="options-container" class="space-y-3 mt-auto"></div>
+        </div>
+
+        <!-- 3. EKRAN: SONUÇLAR -->
+        <div id="result-screen" class="hidden space-y-6 text-center py-6">
+            <div class="text-6xl mb-4">🏆</div>
+            <h1 class="text-3xl font-bold text-white mb-2">Test Bitti!</h1>
+            
+            <div class="glass-card p-6 rounded-2xl bg-white/20">
+                <p class="text-lg text-blue-100 mb-2">Puanın</p>
+                <div class="text-5xl font-extrabold text-red-300 mb-4">
+                    <span id="score-text">0</span> / 15
+                </div>
+                <p id="prize-text" class="text-xl font-bold text-white bg-red-900/50 p-3 rounded-lg border border-red-500/30"></p>
+            </div>
+
+            <div class="bg-blue-900/60 p-4 mt-4 rounded-xl text-sm italic text-blue-100 border border-blue-400/30 text-left leading-relaxed">
+                <p>Hayatım bu sonuçlar hiçbir şeyi ifade etmiyor. Kötü yaparsan yani diyeceğim de sen bu testi mükemmel şekilde tamamlarsın buna eminim. Ödüller de seni cezbedip daha iyi yapman içindi hepsi zaten istediğin an yapacağım şeyler ya da sen istemeden yapacağım şeyler.</p>
+                <p class="mt-3 font-semibold text-red-200">Seni çok seviyorum balımmm, şimdi şunu bil bu çocuk SANA O KADAR ÇOK AŞIK Kİ HANİ BURAYA YAZMAKLA BİTİRİLMEZ O YÜZDEN KISA TUTUYORUM YÜZ YÜZE ELBET ANLATIRIMMM İYİ Kİ VARSIN ÖPÜYORUMMM ❤️</p>
+                <p class="mt-3 text-center font-bold text-white text-base">BİDE KAÇ DOĞRU YAPTIN SS AT BAKALIM 📸</p>
+            </div>
+
+            <button onclick="sendWhatsApp()" class="w-full mt-4 flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#128C7E] text-white font-bold py-4 rounded-xl shadow-lg text-lg transition">
+                Sonucu Enes'e Gönder
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        const ENES_TELEFON = "905511378574"; 
+
+        const questions = [
+            { q: "Boyum tam olarak kaç cm?", options: ["178", "180", "182", "185"], answer: 1 },
+            { q: "Seninle ilk olarak nerede/nasıl tanıştık?", options: ["Sosyal medyadan", "Okul bahçesinde", "İngilizce sınavında", "Ortak arkadaşlar aracılığıyla"], answer: 2 },
+            { q: "Peki konuşmaya ne zaman başladık?", options: ["1 Kasım", "15 Kasım", "10 Kasım", "5 Kasım"], answer: 3 },
+            { q: "Bana en çok huzur veren koku hangisidir?", options: ["Yağmur sonrası toprak", "Kahve kokusu", "Senin kokun", "Deniz kokusu"], answer: 2 },
+            { q: "En sevdiğim iki renk hangisidir?", options: ["Siyah - Kırmızı", "Mavi - Yeşil", "Siyah - Lacivert", "Lacivert - Bordo"], answer: 2 },
+            { q: "Ne yapsan senden iğrenirim?", options: ["Terli terli sarılırsan", "Yemek yerken şapırdatırsan", "Asla iğrenmem", "Pasaklı olursan"], answer: 2 },
+            { q: "Boş olduğumda en çok ne yaparım?", options: ["Seni görüntülü ararım", "Oyun oynarım", "Dizi/film izlerim", "Uyumayı seçerim"], answer: 0 },
+            { q: "Bana dünyadaki en çok huzur veren şey ne?", options: ["Müzik dinlemek", "Senin göğsünde yatıp uyumak", "Oyun oynamak", "Yalnız kalmak"], answer: 1 },
+            { q: "En sevdiğim yemek hangisi?", options: ["Mantı", "Pizza", "KÖFTE", "İskender"], answer: 2 },
+            { q: "Sana tanıştığımız gün yaptığım hareket neydi?", options: ["Kaş göz yapmak", "Göz kırpmak", "Sınavda ağlama işareti", "Gülümseyip el sallamak"], answer: 2 },
+            { q: "Seninle en çok yapmak istediğim şey ne?", options: ["Yurt dışına gitmek", "Arabayla uzun yola gitmek", "Aynı evde yaşamak", "Beraber tatile çıkmak"], answer: 1 },
+            { q: "Sana sinirlenince ne yaparım?", options: ["Susup öpmeni beklerim", "Trip atıp konuşmam", "Bağırıp çağırırım", "Hemen konuyu değiştiririm"], answer: 0 },
+            { q: "En sevdiğim aktivite hangisi?", options: ["Bilgisayar oynamak", "Spor salonuna gitmek", "Futbol", "Sinemaya gitmek"], answer: 2 },
+            { q: "Kendimde en sevmediğim şey sence nedir?", options: ["Çabuk sinirlenmem", "Biraz fazlalık kilom", "İnatçılığım", "Çok uyumam"], answer: 1 },
+            { q: "En sevmediğim şey sence nedir?", options: ["Bekletilmek", "Seni kırmak", "Yalan söylenmesi", "Haksızlığa uğramak"], answer: 1 }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function startQuiz() {
+            document.getElementById('rules-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            document.getElementById('quiz-screen').classList.add('flex');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('question-counter').innerText = `Soru ${currentQuestion + 1} / ${questions.length}`;
+            document.getElementById('question-text').innerText = q.q;
+            document.getElementById('progress-bar').style.width = `${(currentQuestion / questions.length) * 100}%`;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn w-full text-left p-4 rounded-xl bg-blue-900/40 hover:bg-blue-800 border border-blue-500/30 text-white shadow-sm";
+                btn.innerText = option;
+                btn.onclick = () => selectOption(index);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectOption(selectedIndex) {
+            if (selectedIndex === questions[currentQuestion].answer) {
+                score++;
+            }
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('flex');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            document.getElementById('score-text').innerText = score;
+            document.getElementById('progress-bar').style.width = `100%`;
+
+            let prize = "";
+            if (score <= 5) prize = "Ödülün: Öpücük Videosu 💋";
+            else if (score <= 10) prize = "Ödülün: Özel Ses Kaydı 🎙️";
+            else prize = "Ödülün: 30 Dakika İstediğin Her Şey! 👑";
+
+            document.getElementById('prize-text').innerText = prize;
+        }
+
+        function sendWhatsApp() {
+            let prize = document.getElementById('prize-text').innerText;
+            let message = `Aşkım testi bitirdim! ❤️\n\nSkorum: *${score}/15*\nKazandığım Ödül: *${prize}*\n\nSS'i de hemen atıyorum! 🥰`;
+            let whatsappUrl = `https://wa.me/${ENES_TELEFON}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
